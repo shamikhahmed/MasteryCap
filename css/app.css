@@ -49,7 +49,7 @@
 
   /* --- motion --- */
   --spring: cubic-bezier(0.32, 1.5, 0.55, 1);
-  --out: cubic-bezier(0.22, 1, 0.36, 1);
+  --out: var(--cap-ease); /* was cubic-bezier(0.22, 1, 0.36, 1) */
 
   /* --- layout --- */
   --maxw: 620px;

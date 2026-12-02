@@ -4,6 +4,7 @@ const ASSETS = [
   './',
   './index.html',
   './css/app.css',
+  './css/cap-motion-tokens.css',
   './css/institute.css',
   './js/app.js',
   './js/hig-dt.js',

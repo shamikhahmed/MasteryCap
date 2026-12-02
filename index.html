@@ -47,7 +47,7 @@
   })();
   </script>
   <style>
-    :root{--bg:#F5F1E8;--t0:#1C1810;--t2:#5C5344;--t3:#6E6454;--acc:#9A3412;--onb-eyebrow:#9A3412;--out:cubic-bezier(.22,1,.36,1);--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,sans-serif}
+    :root{--bg:#F5F1E8;--t0:#1C1810;--t2:#5C5344;--t3:#6E6454;--acc:#9A3412;--onb-eyebrow:#9A3412;--out:var(--cap-ease) /* was cubic-bezier(.22,1,.36,1) */;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,sans-serif}
     html,body{margin:0;background:var(--bg);color:var(--t0);font-family:var(--sans);min-height:100%}
     #splash{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;transition:opacity .35s var(--out)}
     #splash.hide{opacity:0;pointer-events:none}
@@ -60,6 +60,7 @@
     .onb-sub{font-size:15.5px;line-height:1.6;color:var(--t2);margin:0;max-width:30ch}
     .splash-bench{display:none}
   </style>
+  <link rel="stylesheet" href="css/cap-motion-tokens.css" />
   <!-- Async app.css — welcome LCP fully inlined + mc-booting (51.10.10); 51.10.6 lacked that shell. -->
   <link rel="stylesheet" href="css/app.css?v=51110" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="css/ios-tokens.css?v=51111" media="print" onload="this.media='all'" />
@@ -94,7 +95,7 @@
     .cap-skip-link:focus, .cap-skip-link:focus-visible { left: 8px; top: 8px; z-index: 10000; padding: 10px 18px; background: #9A3412; color: #fff; font-weight: 700; text-decoration: none; border-radius: 999px; }
   </style>
 </head>
-<body>
+<body data-cap-app="1">
   <a href="#app-root" class="cap-skip-link">Skip to content</a>
   <!-- film grain texture overlay -->
   <div id="grain" aria-hidden="true"></div>
