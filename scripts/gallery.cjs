@@ -137,7 +137,7 @@ async function seedProfile(page, { theme, lang }) {
     // / falls through to admission when onboarded is missing.
     set('onboarded', true);
     set('profile', {
-      name: 'Gallery',
+      name: 'Sara',
       language,
       ageBand: '18-24',
       buildExp: 'never',
@@ -153,7 +153,7 @@ async function seedProfile(page, { theme, lang }) {
       markets: ['foundations'],
       studentIdNumber: 'MC-0001',
     });
-    set('studentId', { name: 'Gallery', number: 'MC-0001', issued: '2026-10-14' });
+    set('studentId', { name: 'Sara', number: 'MC-0001', issued: '2026-10-14' });
   }, { theme, lang });
 }
 
