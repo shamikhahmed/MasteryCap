@@ -269,7 +269,6 @@ export function renderAdmission(App, root) {
     App.tab = 'today';
     App.render();
     App.renderNav();
-    setTimeout(() => { App._maybeFirstBackup?.(); }, 300);
   }
 
   draw();

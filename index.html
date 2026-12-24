@@ -62,13 +62,13 @@
   </style>
   <link rel="stylesheet" href="css/cap-motion-tokens.css" />
   <!-- Async app.css — welcome LCP fully inlined + mc-booting (51.10.10); 51.10.6 lacked that shell. -->
-  <link rel="stylesheet" href="css/app.css?v=51110" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="css/app.css?v=51111" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="css/ios-tokens.css?v=51111" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="css/institute.css?v=51110" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="css/institute.css?v=51111" media="print" onload="this.media='all'" />
   <noscript>
-    <link rel="stylesheet" href="css/app.css?v=51110" />
+    <link rel="stylesheet" href="css/app.css?v=51111" />
     <link rel="stylesheet" href="css/ios-tokens.css?v=51111" />
-    <link rel="stylesheet" href="css/institute.css?v=51110" />
+    <link rel="stylesheet" href="css/institute.css?v=51111" />
   </noscript>
   <style>
     #splash { display: none !important; }
@@ -113,13 +113,13 @@
   <!-- Bottom nav -->
   <nav class="tabbar hidden" id="tabbar"></nav>
 
-  <script type="module" src="js/app.js?v=51110"></script>
+  <script type="module" src="js/app.js?v=51111"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', async () => {
         try {
           const regs = await navigator.serviceWorker.getRegistrations();
-          await navigator.serviceWorker.register('sw.js?v=51110');
+          await navigator.serviceWorker.register('sw.js?v=51111');
         } catch (e) {}
       });
     }

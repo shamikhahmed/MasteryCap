@@ -1,3 +1,8 @@
+## [51.11.1] — 2026-12-24
+
+- The backup reminder now waits until you have studied on three days. It used to appear before the first lesson.
+- New presentation.
+
 ## [51.11.0] — 2026-12-24 · One object per app
 
 - New splash and welcome screens built around three bound books and a gold seal, modelled and rendered for this app in Blender.

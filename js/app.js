@@ -354,6 +354,8 @@ function showUpdateToast() {}
 
 function maybeFirstBackup() {
   if (store.get(KEYS.firstBackupDone) || !store.get(KEYS.onboarded)) return;
+  // Ask once there is something to lose: after studying on three different days.
+  if (Object.keys(store.get(KEYS.habitDays, {}) || {}).length < 3) return;
   if (document.getElementById('first-backup-sheet')) return;
   const el = document.createElement('div');
   el.id = 'first-backup-sheet';
@@ -442,6 +444,7 @@ function boot() {
     if (onboarded && App.profile?.campus) {
       App.tab = 'today';
       App.render();
+      setTimeout(maybeFirstBackup, 1200);
       App.renderNav();
     } else if (!onboarded) {
       renderOnboarding();
