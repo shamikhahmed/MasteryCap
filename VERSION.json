@@ -1,8 +1,8 @@
 {
   "app": "MasteryCap",
-  "version": "51.10.12",
-  "swCache": "masterycap-v511012",
-  "updated": "2026-11-26",
+  "version": "51.11.0",
+  "swCache": "masterycap-v511013",
+  "updated": "2026-12-24",
   "notes": "v7 HIG ios-tokens scaffold",
   "motionContract": "capricorn-tooling/shared/design-system/MOTION.md (shared; not vendored)"
 }

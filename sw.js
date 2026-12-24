@@ -1,9 +1,12 @@
 /* MasteryCap service worker — offline-first shell cache */
-const CACHE = 'masterycap-v511012';
+const CACHE = 'masterycap-v511013';
 const ASSETS = [
   './',
   './index.html',
   './css/app.css',
+  './css/cap-poster.css',
+  './assets/welcome.webp',
+  './assets/scene.webp',
   './css/cap-motion-tokens.css',
   './css/institute.css',
   './js/app.js',

@@ -40,34 +40,15 @@ export function renderAdmission(App, root) {
     const en = App.lang === 'en';
 
     /* Keep server-rendered welcome as LCP — wire controls only (v5 §3d). */
-    if (step === 0 && key === 'welcome' && c.querySelector('[data-mc-static-welcome]')) {
-      const skip = c.querySelector('#onbSkip');
-      if (!skip) {
-        const top = c.querySelector('.onb-top');
-        if (top) {
-          const pill = document.createElement('button');
-          pill.className = 'pill';
-          pill.id = 'onbSkip';
-          pill.style.fontSize = '11px';
-          pill.textContent = en ? 'Skip' : 'Skip';
-          top.replaceChild(pill, top.lastElementChild);
-        }
-      }
+    if (key === 'welcome') {
+      if (!c.querySelector('[data-mc-static-welcome]') || !en) c.innerHTML = `<div class="cap-poster cap-poster--page" data-mc-static-welcome data-testid="admission-form"><img class="cap-poster__art" src="assets/welcome.webp" alt="" width="900" height="1440"><div class="cap-poster__copy"><p class="cap-poster__name">MasteryCap Institute</p><h1 class="cap-poster__line">${en ? 'Application for admission' : 'Admission ke liye darkhast'}</h1><p class="cap-poster__sub">${en ? 'A personal learning campus on this device. Software craft, markets literacy and money systems, offline. No accounts. No income promises.' : 'Is device pe personal campus. Software, markets, money, offline. No accounts. Income promise nahi.'}</p><button type="button" class="cap-poster__go" id="onbNext" data-testid="admission-next">${en ? 'Begin application' : 'Darkhast shuru karo'}</button><button type="button" class="cap-poster__alt" id="onbSkip">Skip</button></div></div>`;
       wire(key, en);
       return;
     }
 
     let main = '';
 
-    if (key === 'welcome') {
-      main = `<div class="onb-main admit-main">
-        <div class="onb-eyebrow">MasteryCap Institute</div>
-        <h1 class="onb-title">${en ? 'Application for admission' : 'Admission ke liye darkhast'}</h1>
-        <p class="onb-sub">${en
-          ? 'A personal learning campus on this device. Software craft, markets literacy, and money systems — offline. No accounts. No income promises.'
-          : 'Is device pe personal campus. Software, markets, money — offline. No accounts. Income promise nahi.'}</p>
-      </div>`;
-    } else if (key === 'honesty') {
+    if (key === 'honesty') {
       main = `<div class="onb-main admit-main">
         <div class="onb-eyebrow">${en ? 'Honesty' : 'Imandari'}</div>
         <h1 class="onb-title">${en ? 'What this is not' : 'Ye kya nahi hai'}</h1>

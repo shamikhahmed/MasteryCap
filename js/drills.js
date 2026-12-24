@@ -335,7 +335,7 @@ const GENERATORS = {
     const payout = pick(rng, [70, 80, 85]);
     const wins = winRate;
     const losses = 100 - winRate;
-    const ev = wins * payout - losses * 100;
+    const ev = (wins * payout - losses * 100) / 100; // payout is a % of the $1 stake
     return {
       prompt: {
         en: `Win rate ${winRate}%, payout ${payout}%. EV per 100 trades of $1 stake ($)?`,
@@ -343,8 +343,8 @@ const GENERATORS = {
       },
       answer: round(ev, 2), unit: '$',
       solution: {
-        en: `EV = ${wins}×${payout} − ${losses}×100 = ${ev}.`,
-        ur: `EV = ${wins}×${payout} − ${losses}×100 = ${ev}.`,
+        en: `EV = ${wins}×$${payout / 100} − ${losses}×$1 = $${round(ev, 2)}.`,
+        ur: `EV = ${wins}×$${payout / 100} − ${losses}×$1 = $${round(ev, 2)}.`,
       },
     };
   },

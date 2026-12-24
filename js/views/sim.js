@@ -310,7 +310,7 @@ function posPanel(App, pos, u) {
         <span>uP/L: <span class="${u.pl >= 0 ? 'up' : 'down'}">${u.pl >= 0 ? '+' : ''}$${fmt(u.pl)}</span></span>
         <span>R: <span class="${u.r >= 0 ? 'up' : 'down'}">${fmt(u.r, 2)}</span></span>
       </div>
-      ${drain ? `<div class="mono" style="font-size:12px;color:var(--warn);margin:-4px 0 12px">${drainLabel}: −$${fmt(Math.abs(drain))}</div>` : ''}
+      ${drain ? `<div class="mono" style="font-size:12px;color:var(--warn);margin:-4px 0 12px">${drainLabel}: ${drain > 0 ? '−' : '+'}$${fmt(Math.abs(drain))}</div>` : ''}
       <div class="f-row">
         <div class="field" style="margin-bottom:0"><label>${App.t('sim_move_stop')}</label><input id="newStop" class="num" type="number" inputmode="decimal" step="any" value="${fmt(pos.stop)}" /></div>
         <div class="field" style="margin-bottom:0;display:flex;align-items:flex-end"><button class="btn secondary" id="simMove">${App.t('sim_move')}</button></div>

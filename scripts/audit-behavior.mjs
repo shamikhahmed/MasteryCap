@@ -105,6 +105,14 @@ function scoreQuiz(quiz, answers) {
     ok(`1.8 P2 drill ${type} 5/5`, okCount === 5, `${okCount}/5`);
   }
 
+  // Expected value: recompute from the prompt, in dollars per 100 one-dollar trades
+  for (let seed = 1; seed <= 40; seed++) {
+    const d = generateDrill('binary_ev', seed);
+    const [win, pay] = d.prompt.en.match(/\d+(?=%)/g).map(Number);
+    const want = (win * pay) / 100 - (100 - win);
+    ok(`binary EV in dollars (seed ${seed})`, Math.abs(d.answer - want) < 0.005, `${win}%/${pay}% got ${d.answer} want ${want}`);
+  }
+
   // XP daily cap
   const mem = { data: { drillStats: emptyStats() } };
   const fakeStore = {

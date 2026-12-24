@@ -194,6 +194,36 @@ function sc(id) {
   ok('portfolio stick pass', s2.debrief().pass === true);
 }
 
+/* ---- funding: longs pay, shorts receive at a positive rate ---- */
+{
+  const paid = (dir) => {
+    const flat = { id: 'flat', instrument: 'perp', gen: { visible: 5, segments: [{ n: 60, drift: 0, vol: 0.0005 }] }, constraints: {} };
+    const s = createSession({ scenario: flat, seed: 3, balance: 1000 });
+    const p = s.price();
+    s.enter({ dir, riskPct: 1, stop: dir === 'long' ? p * 0.8 : p * 1.2 });
+    for (let i = 0; i < 20 && s.state.pos; i++) s.step();
+    return s.state.pos ? s.state.pos.funding : null;
+  };
+  ok('funding long pays', paid('long') > 0, String(paid('long')));
+  ok('funding short receives', paid('short') < 0, String(paid('short')));
+}
+
+/* ---- shown leverage = contract value / balance ---- */
+{
+  const s = createSession({ scenario: sc('f1_tick_discipline'), seed: 5, balance: 100000 });
+  const p = s.price();
+  const r = s.enter({ dir: 'long', riskPct: 1, stop: p * 0.998 });
+  const P = s.state.pos;
+  const spec = sc('f1_tick_discipline').spec;
+  ok('futures leverage', r.ok && Math.abs(P.lev - (P.qty * P.entry * spec.tickValue / spec.tickSize) / 100000) < 1e-9, JSON.stringify(P && P.lev));
+  const fxScenario = SIM_SCENARIOS.find((x) => x.instrument === 'forex');
+  const f = createSession({ scenario: fxScenario, seed: 5, balance: 10000 });
+  const q = f.price();
+  const rf = f.enter({ dir: 'long', riskPct: 0.5, stop: q * 0.997 });
+  const F = f.state.pos;
+  ok('forex leverage', rf.ok && Math.abs(F.lev - (F.qty * 100000) / 10000) < 1e-9, JSON.stringify(F && F.lev));
+}
+
 if (fails.length) {
   console.error('FAIL audit-sim:');
   fails.forEach((f) => console.error('  ' + f));

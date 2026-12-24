@@ -137,7 +137,8 @@ export function createSession({ scenario, seed, balance = 1000, feePct = 0.0005,
       if (contracts < 1) return { ok: false, err: 'size_zero' };
       qty = contracts;
       sizeD = contracts * margin; // margin capital at risk / fee base
-      lev = sizeD / S.balance;
+      // shown leverage = full contract value / balance; multiplier = tickValue / tickSize
+      lev = contracts * entry * (tickValue / tickSize) / S.balance;
       const ticksToLiq = margin / tickValue;
       liq = dir === 'long'
         ? entry - ticksToLiq * tickSize
@@ -153,7 +154,7 @@ export function createSession({ scenario, seed, balance = 1000, feePct = 0.0005,
       if (lots < 0.01) return { ok: false, err: 'size_zero' };
       qty = lots;
       sizeD = lots * pipValue * 100; // fee / display notional proxy
-      lev = sizeD / S.balance;
+      lev = lots * 100000 / S.balance; // 1 lot = 100,000 units
       liq = null; // margin-stop only — no liq
     } else if (inst === 'stock') {
       const stopDist = Math.abs(entry - stop);
@@ -373,6 +374,8 @@ export function createSession({ scenario, seed, balance = 1000, feePct = 0.0005,
         let f = P.sizeD * rate;
         if (S.scenario.gen?.fundingLongPays) {
           f = P.dir === 'long' ? Math.abs(f) : -Math.abs(f) * 0.25;
+        } else if (P.dir === 'short') {
+          f = -f; // longs pay shorts when the rate is positive
         }
         P.funding += f;
         log('funding', { f });

@@ -94,6 +94,8 @@
     .cap-skip-link { position: absolute; left: -9999px; top: 0; }
     .cap-skip-link:focus, .cap-skip-link:focus-visible { left: 8px; top: 8px; z-index: 10000; padding: 10px 18px; background: #9A3412; color: #fff; font-weight: 700; text-decoration: none; border-radius: 999px; }
   </style>
+<link rel="preload" as="image" href="assets/welcome.webp" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="css/cap-poster.css">
 </head>
 <body data-cap-app="1">
   <a href="#app-root" class="cap-skip-link">Skip to content</a>
@@ -105,19 +107,7 @@
 
   <!-- Real contentful LCP (welcome admission) — preserved on first JS draw (v5 §3d). -->
   <div id="app-root" role="main" tabindex="-1">
-    <div class="onb admit-flow" data-testid="admission-form">
-      <div class="onb-top">
-        <span style="width:34px"></span>
-        <div class="onb-progress"><i></i></div>
-        <span class="pill" style="font-size:11px;visibility:hidden" aria-hidden="true">Skip</span>
-      </div>
-      <div class="onb-main admit-main" data-mc-static-welcome>
-        <div class="onb-eyebrow">MasteryCap Institute</div>
-        <h1 class="onb-title">Application for admission</h1>
-        <p class="onb-sub">A personal learning campus on this device. Software craft, markets literacy, and money systems — offline. No accounts. No income promises.</p>
-      </div>
-      <div class="onb-foot"><button type="button" class="btn accent" id="onbNext" data-testid="admission-next">Begin application</button></div>
-    </div>
+    <div class="cap-poster cap-poster--page" data-mc-static-welcome data-testid="admission-form"><img class="cap-poster__art" src="assets/welcome.webp" alt="" width="900" height="1440"><div class="cap-poster__copy"><p class="cap-poster__name">MasteryCap Institute</p><h1 class="cap-poster__line">Application for admission</h1><p class="cap-poster__sub">A personal learning campus on this device. Software craft, markets literacy and money systems, offline. No accounts. No income promises.</p><button type="button" class="cap-poster__go" id="onbNext" data-testid="admission-next">Begin application</button><button type="button" class="cap-poster__alt" id="onbSkip">Skip</button></div></div>
   </div>
 
   <!-- Bottom nav -->

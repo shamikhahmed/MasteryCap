@@ -1,3 +1,13 @@
+## [51.11.0] — 2026-12-24 · One object per app
+
+- New splash and welcome screens built around three bound books and a gold seal, modelled and rendered for this app in Blender.
+- Today opens with the books beside your name.
+- Checked at phone, short phone, tablet and computer sizes, in light and dark.
+- The expected value drill now gives the answer in dollars. It used to be 100 times too big.
+- Practice trades: short positions now receive funding when longs pay it, and futures and forex show their true leverage.
+- Binary options lesson: the 74-89% figure is about CFD accounts, and the text now says so.
+- Review cards say 3, 7, 14, 30 days, which is what the app really does. The engulfing candle answer now says "body".
+
 ## E2E harness — 2026-11-26
 
 - `scripts/audit-e2e.cjs`: admission welcome→honesty→`#onbName` + campus shell (Today/Campus/Practice/Records); reading `#readPage`; 26/26 PASS.
