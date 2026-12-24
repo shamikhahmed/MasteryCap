@@ -5,7 +5,7 @@
 
 ![A stack of cloth-bound books with a brass coin](assets/pitch/object.webp)
 
-**Version:** 51.11.1 · [Open MasteryCap](https://shamikhahmed.github.io/MasteryCap/) · [Presentation](https://shamikhahmed.github.io/MasteryCap/pitch.html) · [Example days](https://shamikhahmed.github.io/apps/masterycap/)
+**Version:** 51.11.2 · [Open MasteryCap](https://shamikhahmed.github.io/MasteryCap/) · [Presentation](https://shamikhahmed.github.io/MasteryCap/pitch.html) · [Example days](https://shamikhahmed.github.io/apps/masterycap/)
 
 <p><img src="assets/pitch/1.webp" alt="A campus, not a feed." width="200"> <img src="assets/pitch/2.webp" alt="A campus, not a feed." width="200"> <img src="assets/pitch/3.webp" alt="English or Roman Urdu." width="200"> <img src="assets/pitch/4.webp" alt="Practise before it costs you." width="200"></p>
 

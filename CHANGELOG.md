@@ -1,3 +1,7 @@
+## [51.11.2] — 2026-12-24
+
+- Saving the app for offline use now survives a weak connection: each file gets three tries. One dropped request used to cancel it until the next visit.
+
 ## [51.11.1] — 2026-12-24
 
 - The backup reminder now waits until you have studied on three days. It used to appear before the first lesson.
