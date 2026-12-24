@@ -1,11 +1,19 @@
+<!-- capricorn:top (written by capricorn-lab/scripts/sync-docs.mjs) -->
 # MasteryCap
 
-**Version:** v51.10.1 · SW `masterycap-v51101` · see [VERSION](VERSION) · [CHANGELOG.md](CHANGELOG.md) · [GUIDE.md](GUIDE.md)
+**Learn it properly, one step at a time.** Learn trading and software step by step, in English or Roman Urdu.
 
-Offline personal institute — **Software Craft** + **Market literacy** (EN / Roman Urdu).
-Curriculum + paper simulator (process-graded, not P/L) + study desk + honest certificates.
-True-black terminal design (Geist, accent `#FF6B2C`). No accounts, no backend, no income promises.
-Data stays on-device under `masterycap:`.
+![A stack of cloth-bound books with a brass coin](assets/pitch/object.webp)
+
+**Version:** 51.11.0 · [Open MasteryCap](https://shamikhahmed.github.io/MasteryCap/) · [Presentation](https://shamikhahmed.github.io/MasteryCap/pitch.html) · [Example days](https://shamikhahmed.github.io/apps/masterycap/)
+
+<p><img src="assets/pitch/1.webp" alt="A campus, not a feed." width="200"> <img src="assets/pitch/2.webp" alt="A campus, not a feed." width="200"> <img src="assets/pitch/3.webp" alt="English or Roman Urdu." width="200"> <img src="assets/pitch/4.webp" alt="Practise before it costs you." width="200"></p>
+
+Pictures show made-up sample data.
+
+MasteryCap is educational. Nothing here is financial advice. Certificates are self-issued and not accredited.
+
+<!-- /capricorn:top -->
 
 ## School path
 1. **Learn** — Craft courses + Markets tracks; quizzes unlock weeks; exams local-only.

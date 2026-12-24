@@ -1,44 +1,27 @@
-# MasteryCap — one-pager (v51.8)
+# MasteryCap presentation
 
-**What:** Offline personal institute PWA — **Software Craft** + **Market literacy** (EN / Roman Urdu).
-Curriculum, paper sim (process-graded), study desk, honest self-issued certificates.
-For owner + 1–2 friends. Live: https://shamikhahmed.github.io/MasteryCap/
+**Learn it properly, one step at a time.** Learn trading and software step by step, in English or Roman Urdu.
 
-**Not:** Broker, signals, tip service, accredited school, SaaS with accounts/billing, fake “AI”.
+The slides are in [pitch.html](pitch.html). They are made by `capricorn-lab/scripts/build-decks.mjs`. Change the words there, not here.
 
-## Why it exists
-Teach craft + market risk/process without income promises. Reading → quiz → paper reps →
-attest. Certificates = local TRADE-READY / course completion — markets still decide outcomes.
+## Why
 
-## Product surface
-- **Campus** — 3 schools: Software Craft · Markets · Money (Open / Locked / Announced)
-- **Today** — continue lesson + guided Session Continuity
-- **Practice** — SRS, HTTP Lab, typed editor / Parsons, Charts hub, Daily review, Hasil, paper sim
-- **Records** — profile, transcript + project checklists, self-issued certs, backup JSON
-- Markets deep tracks (Foundations → Crypto/Stocks/Forex + electives); process graduation
-- Bilingual week bars (objective / teach / example / mistake / exit / notebook)
+Watching a hundred videos about trading is not the same as understanding it.
 
-## Stack
-Static ES modules. No build step required for the PWA shell. No backend.
-`localStorage` (`masterycap:`). GitHub Pages. SW cache `masterycap-v5180` · app **v51.10.11**.
+## What it does
 
-## Design
-True-black terminal · Geist · accent `#FF6B2C` · zero emoji · mono numerics.
-Themes: Light / Sepia / Dark.
+**A campus, not a feed.** Money, software and trading taught in order, each lesson ending in something you have to do.
 
-## Status
-University build queue complete (v49.2). Unlock wave v50+ (Lab ON, Craft FE→APP session,
-UR parity, nav reconnect, cert-honesty projects). Optional later: Markets↔institute reader merge.
-Deploy: push `main` → GitHub Pages → hard-refresh / Add to Home Screen.
+**English or Roman Urdu.** Switch language inside any lesson. Nothing is lost.
 
----
+**Practise before it costs you.** Drills, quizzes and labs that come back after 3, 7, 14 and 30 days so it stays in.
 
-## Slide — Real people (illustrative)
+## What happens to your data
 
-Three fictional personas show how people use MasteryCap day to day — before/after numbers, timeline screenshots, and a short silent video with captions.
+Stays on your device: Progress, quiz answers, records and certificates.
 
-**Stories:** https://shamikhahmed.github.io/apps/masterycap/  
-**Index:** https://shamikhahmed.github.io/stories/
+May leave it:
 
-*Illustrative story. People and data are fictional.*
+- Nothing. No third-party learning APIs.
 
+MasteryCap is educational. Nothing here is financial advice. Certificates are self-issued and not accredited.
